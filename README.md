@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Modern Todo App
 
-## Getting Started
+A full-stack Todo application built with Next.js 16 (App Router), Prisma, and SQLite.
 
-First, run the development server:
+## 🚀 ローカル開発の始め方
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. 依存関係のインストール
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. データベースのセットアップ
+   ```bash
+   npx prisma db push
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. 開発サーバーの起動
+   ```bash
+   npm run dev
+   ```
+   ブラウザで `http://localhost:3000` にアクセスしてください。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ CI/CD (GitHub Actions)
 
-## Learn More
+このリポジトリには `.github/workflows/ci.yml` が含まれており、GitHubの `main` ブランチへの Push または Pull Request ごとに以下のパイプラインが自動実行されます。
+- `npm ci` (依存関係のクリーンインストール)
+- `npx tsc` (型チェック)
+- `npm run lint` (静的コード解析)
+- `npm run build` (ビルドテスト)
 
-To learn more about Next.js, take a look at the following resources:
+## ☁️ Vercel へのデプロイ準備 (無料枠)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.jsプロジェクトのため、GitHubリポジトリをVercelにインポートするだけで数分で無料デプロイが完了します。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**⚠️ サーバーレス環境（Vercel）とSQLiteに関する注意点**
+本プロジェクトは学習・開発用として、ファイルベースの「SQLite (`dev.db`)」を採用しています。
+Vercelは「サーバーレス環境」であり、実行ごとに関数コンテナがリセットされるため、Vercel上にデプロイされたSQLiteデータベースにTodoを追加しても、時間が経つとデータがリセットされてしまいます。
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**✅ 本番運用向けのステップアップ (無料)**
+データを永続化したい場合、アーキテクチャの次のステップとして **Vercel Postgres** への移行をおすすめします。
+1. Vercelのダッシュボード「Storage」からPostgresデータベースを無料で作成。
+2. `prisma/schema.prisma` の `provider` を `"sqlite"` から `"postgresql"` に変更。
+3. 発行されたURLを環境変数 `DATABASE_URL` に設定。
