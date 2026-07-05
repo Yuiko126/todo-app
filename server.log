@@ -1,0 +1,67 @@
+
+> todo-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.0.2:3000
+- Environments: .env
+✓ Ready in 233ms
+
+prisma:query INSERT INTO `main`.`Todo` (`id`, `title`, `completed`, `createdAt`, `updatedAt`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`, `title` AS `title`, `completed` AS `completed`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+ POST /api/todos 201 in 640ms (next.js: 112ms, application-code: 528ms)
+prisma:query SELECT `main`.`Todo`.`id`, `main`.`Todo`.`title`, `main`.`Todo`.`completed`, `main`.`Todo`.`createdAt`, `main`.`Todo`.`updatedAt` FROM `main`.`Todo` WHERE 1=1 ORDER BY `main`.`Todo`.`createdAt` DESC LIMIT ? OFFSET ?
+ GET /api/todos 200 in 7ms (next.js: 2ms, application-code: 4ms)
+prisma:query UPDATE `main`.`Todo` SET `completed` = ?, `updatedAt` = ? WHERE (`main`.`Todo`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `title` AS `title`, `completed` AS `completed`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+ PATCH /api/todos/cmr3gdq3f0000144b1yt9p272 200 in 523ms (next.js: 514ms, application-code: 8ms)
+prisma:query DELETE FROM `main`.`Todo` WHERE (`main`.`Todo`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `title` AS `title`, `completed` AS `completed`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+ DELETE /api/todos/cmr3gdq3f0000144b1yt9p272 200 in 6ms (next.js: 3ms, application-code: 4ms)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`Todo`.`id`, `main`.`Todo`.`title`, `main`.`Todo`.`completed`, `main`.`Todo`.`createdAt`, `main`.`Todo`.`updatedAt` FROM `main`.`Todo` WHERE 1=1 ORDER BY `main`.`Todo`.`createdAt` DESC LIMIT ? OFFSET ?
+ GET /api/todos 200 in 5ms (next.js: 1690µs, application-code: 3ms)
+prisma:query UPDATE `main`.`Todo` SET `completed` = ?, `updatedAt` = ? WHERE (`main`.`Todo`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `title` AS `title`, `completed` AS `completed`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+Error updating todo: Error [PrismaClientKnownRequestError]: 
+Invalid `prisma.todo.update()` invocation:
+
+
+An operation failed because it depends on one or more records that were required but not found. Record to update not found.
+    at $n.handleRequestError (src/generated/prisma/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (src/generated/prisma/runtime/library.js:121:6623)
+    at $n.request (src/generated/prisma/runtime/library.js:121:6307)
+    at async l (src/generated/prisma/runtime/library.js:130:9633)
+    at async PATCH (src/app/api/todos/[id]/route.ts:15:18)
+  119 | ...
+  120 | ...
+> 121 | ...t u=s?{modelName:s,...t.meta}:t.meta;throw new V(l,{code:t.code,clientVersion:this.cli...
+      |                                               ^
+  122 | ...
+  123 | ...
+  124 | ... {
+  code: 'P2025',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'Todo', cause: 'Record to update not found.' }
+}
+ PATCH /api/todos/cmr3gdq3f0000144b1yt9p272 500 in 212ms (next.js: 3ms, application-code: 209ms)
+prisma:query DELETE FROM `main`.`Todo` WHERE (`main`.`Todo`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `title` AS `title`, `completed` AS `completed`, `createdAt` AS `createdAt`, `updatedAt` AS `updatedAt`
+Error deleting todo: Error [PrismaClientKnownRequestError]: 
+Invalid `prisma.todo.delete()` invocation:
+
+
+An operation failed because it depends on one or more records that were required but not found. Record to delete does not exist.
+    at $n.handleRequestError (src/generated/prisma/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (src/generated/prisma/runtime/library.js:121:6623)
+    at $n.request (src/generated/prisma/runtime/library.js:121:6307)
+    at async l (src/generated/prisma/runtime/library.js:130:9633)
+    at async DELETE (src/app/api/todos/[id]/route.ts:39:5)
+  119 | ...
+  120 | ...
+> 121 | ...t u=s?{modelName:s,...t.meta}:t.meta;throw new V(l,{code:t.code,clientVersion:this.cli...
+      |                                               ^
+  122 | ...
+  123 | ...
+  124 | ... {
+  code: 'P2025',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'Todo', cause: 'Record to delete does not exist.' }
+}
+ DELETE /api/todos/cmr3gdq3f0000144b1yt9p272 500 in 82ms (next.js: 1433µs, application-code: 80ms)
